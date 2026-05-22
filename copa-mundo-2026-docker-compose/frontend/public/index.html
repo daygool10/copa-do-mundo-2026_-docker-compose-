@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Copa do Mundo 2026 — Entrar</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="brand">
+        <span class="brand-mark">FIFA World Cup</span>
+        <h1 class="brand-title">2026</h1>
+        <p class="brand-sub">Monte sua tabela. Acerte os campeões.</p>
+      </div>
+
+      <form id="auth-form" autocomplete="off">
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" type="text" required minlength="3" maxlength="60" autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="password">Senha</label>
+          <input id="password" type="password" required minlength="4" autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="submit-btn">Entrar</button>
+        <p class="error-msg" id="err"></p>
+      </form>
+
+      <p class="auth-switch">
+        <span id="switch-text">Ainda não tem cadastro?</span>
+        <button id="switch-btn" type="button">Criar conta</button>
+      </p>
+    </div>
+  </div>
+
+  <script src="assets/js/api.js"></script>
+  <script>
+    let mode = 'login';
+    const form = document.getElementById('auth-form');
+    const submitBtn = document.getElementById('submit-btn');
+    const switchBtn = document.getElementById('switch-btn');
+    const switchText = document.getElementById('switch-text');
+    const err = document.getElementById('err');
+
+    function applyMode() {
+      submitBtn.textContent = mode === 'login' ? 'Entrar' : 'Criar conta';
+      switchText.textContent = mode === 'login' ? 'Ainda não tem cadastro?' : 'Já tem uma conta?';
+      switchBtn.textContent  = mode === 'login' ? 'Criar conta' : 'Entrar';
+      err.textContent = '';
+    }
+    switchBtn.addEventListener('click', () => { mode = mode === 'login' ? 'register' : 'login'; applyMode(); });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      err.textContent = '';
+      submitBtn.disabled = true;
+      const u = document.getElementById('username').value.trim();
+      const p = document.getElementById('password').value;
+      try {
+        if (mode === 'login') await API.login(u, p);
+        else await API.register(u, p);
+        location.href = 'app.html';
+      } catch (e) {
+        err.textContent = e.message;
+        submitBtn.disabled = false;
+      }
+    });
+
+    // se já estiver logado, vai direto pro app
+    API.session().then(s => { if (s.logged) location.href = 'app.html'; }).catch(()=>{});
+  </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Copa do Mundo 2026 — Bracket</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-logo">FIFA 2026</div>
+    <nav class="nav" id="nav"></nav>
+    <div class="user-menu" id="user-menu">
+      <button class="btn" id="user-btn">👤 <span id="user-name">…</span> ▾</button>
+      <div class="user-dropdown">
+        <button id="btn-eliminated">🗒 Seleções pelo caminho</button>
+        <button id="btn-logout">↪ Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main"></main>
+
+  <button class="floating-cta" id="cta">Adicionar à próxima fase</button>
+  <div class="toast" id="toast"></div>
+
+  <div class="modal-backdrop" id="modal">
+    <div class="modal">
+      <button class="btn modal-close" id="modal-close">Fechar</button>
+      <h2>Seleções pelo caminho</h2>
+      <p class="page-sub">Histórico das seleções eliminadas em cada fase.</p>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
